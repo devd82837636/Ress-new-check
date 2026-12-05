@@ -1,0 +1,17 @@
+[Unit]
+Description=Telegram Saver Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/saver-bot
+EnvironmentFile=/etc/saverbot.env
+ExecStart=/home/ubuntu/saver-bot/venv/bin/python main.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
